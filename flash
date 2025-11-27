@@ -1,0 +1,118 @@
+port: 7890
+socks-port: 7891
+redir-port: 7892
+mixed-port: 7893
+allow-lan: false
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:9090
+
+proxies:
+  # VLESS 节点
+  - name: "美国节点1"
+    type: vless
+    server: 104.18.110.211
+    port: 443
+    uuid: 31291194-bf6b-475e-9496-a4a968678922
+    network: ws
+    tls: true
+    udp: true
+    servername: zqwwy.dpdns.org
+    ws-opts:
+      path: "/?ed=2048"
+      headers:
+        Host: "zqwwy.dpdns.org"
+
+  - name: "美国节点2"
+    type: vless
+    server: 104.17.253.110
+    port: 443
+    uuid: 31291194-bf6b-475e-9496-a4a968678922
+    network: ws
+    tls: true
+    udp: true
+    servername: zqwwy.dpdns.org
+    ws-opts:
+      path: "/?ed=2048"
+      headers:
+        Host: "zqwwy.dpdns.org"
+
+  - name: "美国节点3"
+    type: vless
+    server: 172.64.67.18
+    port: 443
+    uuid: 31291194-bf6b-475e-9496-a4a968678922
+    network: ws
+    tls: true
+    udp: true
+    servername: zqwwy.dpdns.org
+    ws-opts:
+      path: "/?ed=2048"
+      headers:
+        Host: "zqwwy.dpdns.org"
+
+  - name: "美国节点4"
+    type: vless
+    server: 104.18.15.69
+    port: 443
+    uuid: 31291194-bf6b-475e-9496-a4a968678922
+    network: ws
+    tls: true
+    udp: true
+    servername: zqwwy.dpdns.org
+    ws-opts:
+      path: "/?ed=2048"
+      headers:
+        Host: "zqwwy.dpdns.org"
+
+  - name: "美国节点5"
+    type: vless
+    server: 104.17.141.157
+    port: 443
+    uuid: 31291194-bf6b-475e-9496-a4a968678922
+    network: ws
+    tls: true
+    udp: true
+    servername: zqwwy.dpdns.org
+    ws-opts:
+      path: "/?ed=2048"
+      headers:
+        Host: "zqwwy.dpdns.org"
+
+  # TUIC 节点
+  - name: "德国学术节点"
+    type: tuic
+    server: 217.160.3.69
+    port: 9369
+    uuid: "c8659863-146b-4821-9809-8978c5832ad1"
+    password: "dc1af6edc597e711db077011e9cf9862"
+    sni: "www.bing.com"
+    alpn: ["h3"]
+    congestion-controller: "bbr"
+    udp-relay-mode: "native"
+    reduce-rtt: true
+    skip-cert-verify: true
+
+proxy-groups:
+  - name: "PROXY"
+    type: select
+    proxies:
+      - "美国节点1"
+      - "美国节点2"
+      - "美国节点3"
+      - "美国节点4"
+      - "美国节点5"
+      - "德国学术节点"
+
+rules:
+  - DOMAIN-SUFFIX,googleapis.cn,PROXY
+  - DOMAIN-SUFFIX,gstatic.com,PROXY
+  - DOMAIN-SUFFIX,google.com,PROXY
+  - DOMAIN-SUFFIX,github.com,PROXY
+  - DOMAIN-SUFFIX,alidns.com,DIRECT
+  - DOMAIN-SUFFIX,doh.pub,DIRECT
+  - DOMAIN-SUFFIX,dot.pub,DIRECT
+  - DOMAIN-SUFFIX,360.cn,DIRECT
+  - DOMAIN-SUFFIX,onedns.net,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,PROXY
